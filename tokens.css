@@ -1,0 +1,111 @@
+/* ==========================================================================
+   다리 놓기 — Design Tokens
+   깊은 청록 바다 + 모래빛 섬 + 산호색 다리
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Palette ------------------------------------------------------------- */
+  --paper:         #0F2529;   /* 게임 바탕, 카드, 입력칸 */
+  --paper-warm:    #0A1B1F;   /* 화면 배경, 보조 버튼 */
+  --paper-dark:    #1D3C42;   /* 진행 막대 바탕, 배지 */
+  --hairline:      #355A61;   /* 테두리 */
+
+  --accent:        #FF946F;   /* 주 버튼, 선택된 탭 (위에 --paper 글자) */
+  --accent-deep:   #E9714A;
+  --accent-bright: #FFC2A8;
+
+  --mark:          #8FD6CC;   /* 내 채팅, 준비 배지 (위에 --paper 글자) */
+  --mark-light:    #4E9C93;   /* 진행 막대 */
+
+  --danger:        #FF7E8C;   /* 넘친 섬, 오류 */
+
+  --coin:          #F2C14E;
+
+  --ink:           #E8F3F1;   /* 글자 */
+  --ink-soft:      #BFD6D3;
+  --ink-mute:      #8FAEAB;
+
+  /* Board --------------------------------------------------------------- */
+  --board:         #0C1F23;
+  --lattice:       #24464C;   /* 빈 칸의 옅은 점 */
+  --bridge:        #FFB08F;   /* 다리 */
+  --bridge-fixed:  #8FD6CC;   /* 힌트로 놓은 다리 */
+  --island:        #F3E7D0;   /* 섬 */
+  --island-edge:   #C9B48E;
+  --island-ink:    #0F2529;   /* 섬 숫자 */
+  --island-done:   #3B5A5E;   /* 숫자가 채워진 섬 */
+  --island-done-ink: #B4CCC9;
+  --note:          #8FD6CC;   /* 섬 메모 고리 */
+  --refuse:        #F3E7D0;   /* 엇갈림 알림 */
+  --scrim:         #04100F;
+
+  /* Type ---------------------------------------------------------------- */
+  --font-display: "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-body:    "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-num:     "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-mono:    "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Radius -------------------------------------------------------------- */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-full: 999px;
+
+  /* 게임 허브 목록(hub.js) — 이 게임 색을 가리키는 --hub-* 변수, 새 색은 두지 않는다 */
+  --hub-backdrop:    color-mix(in srgb, var(--scrim) 70%, transparent);
+  --hub-surface:     var(--paper);
+  --hub-surface-alt: var(--paper-dark);
+  --hub-text:        var(--ink);
+  --hub-text-mute:   var(--ink-mute);
+  --hub-line:        var(--hairline);
+  --hub-accent:      var(--accent);
+  --hub-accent-text: var(--paper);
+  --hub-button-bg:   var(--paper-warm);
+  --hub-button-text: var(--ink);
+  --hub-radius:      var(--r-md);
+  --hub-font:        var(--font-body);
+}
+
+/* 밝은 화면 — 옅은 물빛 종이 + 짙은 청록 글자 + 붉은 갈색 다리 (변수는 위와 같다) */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --paper:         #F6FAF9;
+  --paper-warm:    #E2EEEB;
+  --paper-dark:    #CBE0DC;
+  --hairline:      #A3C2BD;
+
+  --accent:        #A83F1C;   /* 위에 --paper 글자 */
+  --accent-deep:   #8A3115;
+  --accent-bright: #E06B42;
+
+  --mark:          #1D6B63;   /* 위에 --paper 글자 */
+  --mark-light:    #4A968D;
+
+  --danger:        #C02838;
+
+  --coin:          #B5850F;
+
+  --ink:           #0F2A2E;
+  --ink-soft:      #2C4E52;
+  --ink-mute:      #4C6B6F;
+
+  --board:         #FCFEFD;
+  --lattice:       #C7DBD7;
+  --bridge:        #A6461F;
+  --bridge-fixed:  #1D6B63;
+  --island:        #FFFFFF;
+  --island-edge:   #2C4E52;
+  --island-ink:    #0F2A2E;
+  --island-done:   #D9E7E4;
+  --island-done-ink: #4C6B6F;
+  --note:          #1D6B63;
+  --refuse:        #0F2A2E;
+  --scrim:         #D6E5E2;   /* 밝은 덮개: 위 글자는 --ink-soft, --accent */
+
+  --hub-backdrop:  color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+input::placeholder { color: var(--ink-mute); opacity: 1; }
