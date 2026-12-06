@@ -173,8 +173,8 @@ function MainScreen({ user, offline = false, onSolo, onMulti, onRecords, onLogin
       <HowToPicture />
       <p data-howto style={{ ...MS_note, lineHeight: 1.5 }}>섬의 숫자만큼 다리를 놓아 모든 섬을 하나로 이어요.</p>
       {offline && <p style={{ ...MS_note, color: 'var(--danger)' }}>서버에 연결할 수 없어서 혼자만 풀 수 있어요.</p>}
-      <PrimaryButton onClick={onSolo}>혼자</PrimaryButton>
-      <PrimaryButton variant="secondary" onClick={multi} disabled={offline}>같이</PrimaryButton>
+      <PrimaryButton onClick={onSolo}>싱글플레이</PrimaryButton>
+      <PrimaryButton variant="secondary" onClick={multi} disabled={offline}>멀티플레이</PrimaryButton>
       <PrimaryButton variant="secondary" onClick={onRecords} disabled={offline}>기록</PrimaryButton>
 
       <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -247,7 +247,7 @@ function PuzzlePicker({ value, onChange }) {
 function DifficultyScreen({ value, onChange, onStart, onBack }) {
   return (
     <ScreenPage>
-      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--ink)', textAlign: 'center', margin: '0 0 4px' }}>혼자 풀기</h1>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--ink)', textAlign: 'center', margin: '0 0 4px' }}>싱글플레이</h1>
       <p data-howto style={{ ...MS_note, lineHeight: 1.5 }}>섬 사이를 누르면 다리가 하나, 둘, 없음 순으로 바뀌어요. 다리는 엇갈릴 수 없고, 숫자가 다 맞고 섬이 모두 이어지면 끝이에요.</p>
       <PuzzlePicker value={value} onChange={onChange} />
       <div style={{ marginTop: 8 }}><PrimaryButton onClick={onStart}>시작</PrimaryButton></div>
